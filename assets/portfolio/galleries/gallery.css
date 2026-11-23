@@ -55,6 +55,7 @@
 .gallery-item:nth-child(4n + 4) { --tilt: 1deg; }
 
 .instant-print {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -68,7 +69,6 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .instant-print:hover, .instant-print:focus-visible {
-  position: relative;
   z-index: 1;
   color: var(--print-ink);
   transform: translateY(-.16rem) rotate(0);
@@ -89,20 +89,43 @@
   object-position: center 39%;
 }
 [data-kind="videos"] .print-window { aspect-ratio: 4 / 5; }
-.print-label {
+.print-caption {
   display: grid;
   align-content: center;
-  gap: .24rem;
-  min-height: 3.55rem;
-  padding: .5rem .2rem .12rem;
+  min-height: 3.1rem;
+  padding: .55rem .2rem .05rem;
   text-align: center;
-}
-.print-caption {
   line-height: 1.38;
   overflow-wrap: anywhere;
   font-size: .94rem;
 }
-.print-date { color: #665c51; font-size: .77rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.date-tape {
+  position: absolute;
+  z-index: 1;
+  isolation: isolate;
+  top: -.55rem;
+  left: -.48rem;
+  padding: .29rem .74rem .28rem;
+  color: #45351f;
+  font-size: .8rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 2px 1px #3d2c1b35);
+}
+.date-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(96deg, transparent 0 3px, #70512412 3px 4px, transparent 4px 7px),
+    linear-gradient(180deg, #efdfb8fa, #ddc491f5);
+  clip-path: polygon(2% 0, 99% 1%, 97% 17%, 100% 32%, 98% 51%, 100% 66%, 97% 84%, 99% 99%, 1% 100%, 3% 83%, 0 69%, 2% 52%, 0 34%, 3% 18%);
+}
+.gallery-item:nth-child(even) .date-tape { transform: rotate(-6deg); }
 .print-play, .print-duration {
   position: absolute;
   color: #fff;

@@ -32,10 +32,8 @@ layout: portfolio
           <span class="print-duration">{{ item.duration | escape }}</span>
           {% endif %}
         </span>
-        <span class="print-label">
-          <span class="print-caption">{{ item.title | escape }}</span>
-          <time class="print-date" datetime="{{ item.date | escape }}" title="{{ item.date_basis | escape }}">{{ item.date | date: '%Y.%m.%d' }}</time>
-        </span>
+        <span class="print-caption">{{ item.title | escape }}</span>
+        <time class="print-date date-tape" datetime="{{ item.date | escape }}" title="{{ item.date_basis | escape }}">{{ item.date | date: '%Y.%m.%d' }}</time>
       </a>
     </li>
     {% endfor %}
