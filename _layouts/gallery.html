@@ -1,0 +1,60 @@
+---
+layout: portfolio
+---
+{% assign entries = site.data.galleries[page.gallery] | sort: 'date' | reverse %}
+{% assign media_root = '/assets/portfolio/galleries/' %}
+<main id="main" class="gallery" data-gallery data-kind="{{ page.gallery }}">
+  <header class="gallery-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if entries.size > 0 %}
+    <div class="gallery-heading-tools">
+      <p>{{ entries.size }} {{ page.media_unit }}</p>
+      <label class="gallery-sort" hidden>
+        <span>排序</span>
+        <select>
+          <option value="newest" selected>日期最新</option>
+          <option value="oldest">日期最早</option>
+        </select>
+      </label>
+    </div>
+    {% endif %}
+  </header>
+
+  {% if entries.size > 0 %}
+  <ul class="gallery-grid">
+    {% for item in entries %}
+    <li class="gallery-item" data-date="{{ item.date | escape }}">
+      <a class="instant-print" href="{{ media_root | append: item.src | relative_url }}">
+        <span class="print-window">
+          <img src="{{ media_root | append: item.thumb | relative_url }}" alt="" width="560" height="560" decoding="async" {% unless forloop.index <= 4 %}loading="lazy"{% endunless %}>
+          {% if item.duration %}
+          <span class="print-play" aria-hidden="true"></span>
+          <span class="print-duration">{{ item.duration | escape }}</span>
+          {% endif %}
+        </span>
+        <span class="print-label">
+          <span class="print-caption">{{ item.title | escape }}</span>
+          <time class="print-date" datetime="{{ item.date | escape }}" title="{{ item.date_basis | escape }}">{{ item.date | date: '%Y.%m.%d' }}</time>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <button class="gallery-more" type="button" hidden>显示更多</button>
+
+  <dialog class="gallery-viewer" aria-labelledby="gallery-viewer-title">
+    <div class="viewer-head">
+      <h2 id="gallery-viewer-title"></h2>
+      <form method="dialog"><button type="submit" aria-label="关闭预览">关闭</button></form>
+    </div>
+    <div class="viewer-media"></div>
+    <div class="viewer-controls">
+      <button type="button" data-gallery-prev>{{ page.previous_label }}</button>
+      <span aria-live="polite" data-gallery-position></span>
+      <button type="button" data-gallery-next>{{ page.next_label }}</button>
+    </div>
+  </dialog>
+  {% else %}
+  <p>{{ page.empty_message }}</p>
+  {% endif %}
+</main>
