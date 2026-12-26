@@ -66,7 +66,6 @@
   box-shadow: 0 2px 3px var(--print-shadow), 0 12px 18px -12px #221d2799;
   text-decoration: none;
   transform: rotate(var(--tilt));
-  transition: transform .18s ease, box-shadow .18s ease;
 }
 .instant-print:hover, .instant-print:focus-visible {
   z-index: 1;
@@ -89,6 +88,33 @@
   object-position: center 39%;
 }
 [data-kind="videos"] .print-window { aspect-ratio: 4 / 5; }
+[data-kind="photos"] .print-window::after, .print-play::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-kind="photos"] .print-window::after {
+  inset: 7%;
+  --bar: linear-gradient(white 0 0);
+  background:
+    var(--bar) left top, var(--bar) top left,
+    var(--bar) right top, var(--bar) top right,
+    var(--bar) left bottom, var(--bar) bottom left,
+    var(--bar) right bottom, var(--bar) bottom right;
+  background-size: 1em 2px, 2px 1em;
+  background-repeat: no-repeat;
+  transform: scale(1.09);
+}
+.print-play::before {
+  inset: -6px;
+  border: 1px solid white;
+  border-radius: 50%;
+  transform: scale(.8);
+}
+.instant-print:is(:focus-visible, :active) .print-window::after,
+.instant-print:is(:focus-visible, :active) .print-play::before { opacity: .95; transform: none; }
+
 .print-caption {
   display: grid;
   align-content: center;
@@ -204,6 +230,15 @@
   .gallery-heading { margin-bottom: 1.5rem; }
   .print-caption { font-size: .85rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .instant-print { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .instant-print:hover .print-window::after,
+  .instant-print:hover .print-play::before { opacity: .95; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .instant-print { transition: transform .18s ease, box-shadow .18s ease; }
+  .print-window::after, .print-play::before { transition: transform .21s var(--snap), opacity .16s ease; }
+  .gallery button { transition: transform .14s ease; }
+  .gallery button:enabled:active { transform: scale(.98); }
+  .gallery-viewer[open] { animation: open-print .2s var(--snap); }
+  @keyframes open-print { from { opacity: 0; transform: translateY(6px) scale(.985); } }
 }
